@@ -1,0 +1,4 @@
+train: ../synthetic_dataset/images
+val: ../synthetic_dataset/images
+nc: 4
+names: ['room','door','window','title_block']

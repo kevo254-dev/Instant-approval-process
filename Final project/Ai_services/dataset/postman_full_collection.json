@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Instant Approval - Full",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "instant-approval-full"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{ \"name\":\"Test\",\"email\":\"test@example.com\",\"password\":\"pass123\",\"role\":\"client\" }"}, "url": {"raw":"http://localhost:5000/api/auth/register"}}
+    },
+    {
+      "name": "Login",
+      "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{ \"email\":\"test@example.com\",\"password\":\"pass123\" }"}, "url": {"raw":"http://localhost:5000/api/auth/login"}}
+    },
+    {
+      "name": "Create Job",
+      "request": { "method": "POST", "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body":{"mode":"raw","raw":"{ \"title\":\"New Job\", \"description\":\"desc\" }"}, "url":{"raw":"http://localhost:5000/api/jobs"}}
+    },
+    {
+      "name": "List Jobs",
+      "request": {"method":"GET","url":{"raw":"http://localhost:5000/api/jobs"}}
+    },
+    {
+      "name": "AI Upload (Proxy)",
+      "request": {
+        "method":"POST",
+        "header":[{"key":"Content-Type","value":"multipart/form-data"}],
+        "body":{"mode":"formdata","formdata":[{"key":"files","type":"file","src":"<file_path_here>"}]},
+        "url":{"raw":"http://localhost:5000/api/ai/upload"}
+      }
+    },
+    {
+      "name": "AI Service Inference",
+      "request": {
+        "method":"POST",
+        "header":[{"key":"Content-Type","value":"application/json"}],
+        "body":{"mode":"raw","raw":"{ \"text\":\"analyze this\" }"},
+        "url":{"raw":"http://localhost:8000/v1/inference"}
+      }
+    },
+    {
+      "name": "Verify All",
+      "request": {
+        "method":"POST",
+        "header":[{"key":"Content-Type","value":"application/json"}],
+        "body":{"mode":"raw","raw":"{ \"ebk\":\"EBK123\",\"nca\":\"NCA001\" }"},
+        "url":{"raw":"http://localhost:7000/verify/all"}
+      }
+    }
+  ]
+}

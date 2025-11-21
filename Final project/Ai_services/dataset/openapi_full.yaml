@@ -1,0 +1,123 @@
+openapi: 3.0.3
+info:
+  title: Instant Approval - Full API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+  - url: http://localhost:8000
+paths:
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: OK
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses: {'200': {description: OK}}
+  /api/jobs:
+    get:
+      tags: [Jobs]
+      summary: List jobs
+      responses: {'200': {description: OK}}
+    post:
+      tags: [Jobs]
+      summary: Create job
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobCreate'
+      responses: {'200': {description: Created}}
+  /api/ai/upload:
+    post:
+      tags: [AI]
+      summary: Upload drawing(s) and get analysis
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        '200':
+          description: Analysis results
+  /v1/inference:
+    post:
+      tags: [AIService]
+      summary: AI service structured inference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: OK }
+  /verify/all:
+    post:
+      tags: [Verify]
+      summary: Unified verification (EBK/NCA/BORAQS/NEMA)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ebk: { type: string }
+                nca: { type: string }
+                boraqs: { type: string }
+                nema: { type: string }
+      responses:
+        '200': { description: OK }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    RegisterRequest:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string }
+        password: { type: string }
+        role: { type: string, enum: ['client','professional','admin'] }
+    LoginRequest:
+      type: object
+      properties:
+        email: { type: string }
+        password: { type: string }
+    JobCreate:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        location: { type: object }
+        budget: { type: number }
